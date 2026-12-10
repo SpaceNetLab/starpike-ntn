@@ -1,0 +1,20 @@
+# 320-pair transparent-mode LEO NTN scenario.
+# Both sides of every pair share the same trace + startUnixMs so that
+# each container independently samples the satellite position coherently.
+# Paths are resolved relative to THIS file's directory.
+
+pairs: 320
+
+ntn:
+  mode: transparent
+  trace:
+    file: ../../../../starpike/simulation/leo-sim/data/orbital_trace_s_300.csv
+    startUnixMs: auto        # auto: ueran.py stamps now+5s at 'up' time
+  uePosition: { x: 1333998.0, y: -4654044.0, z: 4138300.0 } # New York
+  gnbPosition: { x: -2706714.0, y: -4261882.0, z: 3885680.0 } # SF
+  carrierHz: 1.5e9 # Band n255
+  ta:
+    mode: precompensate
+    refreshIntervalMs: 1000
+  signaling:
+    enabled: true

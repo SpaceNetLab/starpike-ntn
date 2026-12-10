@@ -1,0 +1,37 @@
+# Dedicated Option-C transport-on round-trip scenario.  This is additive and
+# intentionally does not replace the validated Option-A scenario or the old
+# forward-only ab_1pair evidence.  The isolated runner injects DCI-sideband,
+# native-readiness, sparse native-sync cadence, and transition timeout
+# environment values into the generated compose file and records the effective
+# result in each immutable run directory.
+
+mode: REGEN
+traces_host_path: ../../leo-sim/data
+prop_delay: 5
+cellSpecificKoffset_r17: 20
+initial_fo: 57340
+ntn_initial_time_drift: -23
+cont_fo_comp: 2
+
+watcher_profile: option-c-transport-on
+watcher:
+  enabled: true
+  no_radio: false
+
+amf_ip: 172.22.0.10
+docker_network: docker_open5gs_default
+
+uicc:
+  key: "465B5CE8B199B49FAA5F0A2EE238A6BC"
+  opc: "E8ED289DEBA952E4283B54E88E6183CA"
+  amf: "8000"
+
+pairs:
+  - id: 1
+    gnb_ip: 172.22.0.51
+    ue_ip: 172.22.0.61
+    gnb_id: "0xe01"
+    nr_cellid: 12345601
+    imsi: "001010000000001"
+    pos_ue: [1333998.0, -4654044.0, 4138300.0]
+    sat_trace_file: /data/traces/orbital_trace_s_300.csv

@@ -1,0 +1,38 @@
+mcc: '999'
+mnc: '70'
+
+nci: '0x000000010'
+idLength: 32
+tac: 1
+
+linkIp: 127.0.0.1
+ngapIp: 127.0.0.1
+gtpIp: 127.0.0.1
+
+amfConfigs:
+  - address: 127.0.0.5
+    port: 38412
+
+slices:
+  - sst: 1
+
+ignoreStreamIds: true
+
+# Trace-based LEO NTN extension, regenerative mode.
+# In regenerative mode, the gNB rides the satellite; gnbPosition MUST NOT be set
+# (it is taken from the trace at runtime).
+ntn:
+  mode: regenerative
+  trace:
+    file: ../../leo-sim/data/orbital_trace_s_600.csv
+    startUnixMs: 1760000000000
+  uePosition: { x: 0.0, y: 0.0, z: 6377900.0 }
+  carrierHz: 2.0e9
+  ta:
+    mode: precompensate
+    refreshIntervalMs: 1000
+  # Optional log-normal shadow fading (Gudmundson AR(1)) on pseudo_dbm.
+  # shadow_sigma_db <= 0 disables it (pure deterministic path loss).
+  channel:
+    shadow_sigma_db: 4.0
+    shadow_coherence_ms: 1000

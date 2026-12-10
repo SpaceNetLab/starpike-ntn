@@ -1,0 +1,42 @@
+name: litesys-mobility-2cell-1ue
+container_prefix: litesys-mobility-2cell-1ue
+image: ntn-litesys-ueransim:multiue-20260719-d
+
+cells:
+  - id: 1
+    ntn:
+      access:
+        enabled: false
+  - id: 2
+    ntn:
+      access:
+        enabled: true
+        activation_unix_ms: auto
+        occasion_period_ms: 10
+        preamble_count: 64
+        preamble_trans_max: 6
+        backoff_min_ms: 20
+        backoff_max_ms: 80
+        seed: 1511506142
+
+ues:
+  - id: 1
+    serving_cell: 1
+    candidate_cells: [1, 2]
+    mobility:
+      source_cell: 1
+      target_cell: 2
+      trigger_offset_ms: 0
+
+ntn:
+  mode: regenerative
+  trace:
+    file: ../../../../../starpike/simulation/leo-sim/data/orbital_trace_s_300.csv
+    startUnixMs: auto
+  uePosition: {x: 1333998.0, y: -4654044.0, z: 4138300.0}
+  carrierHz: 1.5e9
+  ta:
+    mode: precompensate
+    refreshIntervalMs: 1000
+  signaling:
+    enabled: false

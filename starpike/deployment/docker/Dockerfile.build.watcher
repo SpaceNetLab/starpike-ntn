@@ -1,0 +1,27 @@
+# STARPIKE Watcher build image. The resulting binaries support Native mode and
+# runtime-controlled LITE mode through the same Watcher interface.
+
+FROM ran-base:latest AS ran-build
+
+RUN rm -Rf /oai-ran
+WORKDIR /oai-ran
+
+COPY starpike/openairinterface5g/ .
+
+RUN \
+    --mount=type=cache,target=/root/.cache/ccache/ \
+    --mount=type=cache,target=/root/.cache/cpm/ \
+    /bin/sh oaienv && \
+    cd cmake_targets && \
+    mkdir -p log && \
+    ./build_oai -c --ninja \
+      --gNB --nrUE \
+      --build-lib "telnetsrv" \
+      -w USRP \
+      --noavx512 \
+      --build-tool-opt -k10 \
+      --cmake-opt "-DENABLE_WATCHER=ON" && \
+    echo "---- ldd on executables ----" && \
+    ldd ran_build/build/nr-softmodem ran_build/build/nr-uesoftmodem && \
+    echo "---- nm: watcher weak hooks ----" && \
+    (nm -D ran_build/build/nr-softmodem | grep watcher_skip || true)

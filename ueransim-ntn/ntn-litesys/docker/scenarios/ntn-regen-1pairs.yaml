@@ -1,0 +1,25 @@
+# 2-pair regenerative-mode LEO NTN scenario.
+# gNB rides the satellite; gnbPosition MUST NOT be set.
+
+pairs: 1
+
+ntn:
+  mode: regenerative
+  trace:
+    file: ../../../../starpike/simulation/leo-sim/data/orbital_trace_s_300.csv
+    startUnixMs: auto
+  uePosition: { x: 1333998.0, y: -4654044.0, z: 4138300.0 } # New York
+  carrierHz: 1.5e9 # Band n255
+  ta:
+    mode: precompensate
+    refreshIntervalMs: 1000
+  # Lightweight NTN signaling FSM (RACH/RRC/NAS).
+  # Default-on: producing OAI-style signaling lines tagged with [NTN] so the
+  # standard `docker logs ... | grep '[NTN]'` workflow captures them.
+  # Override fields to drive NTN-causality experiments without rebuilding:
+  #   ra_response_window_ms: 5     # < 2*prop_delay → RAR all-fail
+  #   rar_rx_threshold_dbm: -90.0  # too tight → power-ramp loop
+  #   qout_threshold_dbm: -50.0    # forces T310 → RLF → RRC Release
+  #   sib19_period_ms: 500         # tighter SIB19 cadence
+  signaling:
+    enabled: true

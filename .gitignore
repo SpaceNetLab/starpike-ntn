@@ -1,0 +1,53 @@
+# Editor state
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Native build products
+.build/
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.a
+*.so
+*.so.*
+
+# Runtime state (do not hide source headers such as core.h)
+*.pid
+*.sock
+*.log
+/core
+core.[0-9]*
+
+# Generated deployment state
+/starpike/deployment/generated-conf/
+/starpike/deployment/docker/generated/
+/starpike/deployment/docker/logs/
+/starpike/deployment/docker/netlogs/
+/starpike/open5gs-docker/logs/
+/starpike/open5gs-docker/*/logs/
+/ueransim-ntn/ntn-litesys/docker/generated/
+/ueransim-ntn/ntn-litesys/docker/netlogs/
+/ueransim-ntn/ntn-litesys/docker/topology/generated/
+/ueransim-ntn/ntn-litesys/logs/
+
+# Locally generated orbital material; the bundled examples remain included.
+*.tle
+!/starpike/simulation/leo-sim/tle/default_leo600.tle
+!/starpike/simulation/leo-sim/data/orbital_trace_ms_100000.csv
+!/starpike/simulation/leo-sim/data/orbital_trace_s_300.csv

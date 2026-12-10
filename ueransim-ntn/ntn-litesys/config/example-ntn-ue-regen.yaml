@@ -1,0 +1,127 @@
+supi: 'imsi-999700000000001'
+mcc: '999'
+mnc: '70'
+protectionScheme: 0
+homeNetworkPublicKey: '5a8d38864820197c3394b92613b20b91633cbd897119273bf8e4a6f4eec0a650'
+homeNetworkPublicKeyId: 1
+routingIndicator: '0000'
+
+key: '465B5CE8B199B49FAA5F0A2EE238A6BC'
+op: 'E8ED289DEBA952E4283B54E88E6183CA'
+opType: 'OPC'
+amf: '8000'
+imei: '356938035643803'
+imeiSv: '4370816125816151'
+
+tunNetmask: '255.255.255.0'
+
+gnbSearchList:
+  - 127.0.0.1
+
+uacAic:
+  mps: false
+  mcs: false
+
+uacAcc:
+  normalClass: 0
+  class11: false
+  class12: false
+  class13: false
+  class14: false
+  class15: false
+
+sessions:
+  - type: 'IPv4'
+    apn: 'internet'
+    slice:
+      sst: 1
+
+configured-nssai:
+  - sst: 1
+
+default-nssai:
+  - sst: 1
+    sd: 1
+
+integrity:
+  IA1: true
+  IA2: true
+  IA3: true
+
+ciphering:
+  EA1: true
+  EA2: true
+  EA3: true
+
+integrityMaxRate:
+  uplink: 'full'
+  downlink: 'full'
+
+# Trace-based LEO NTN extension, regenerative mode.
+ntn:
+  mode: regenerative
+  trace:
+    file: ../../leo-sim/data/orbital_trace_s_600.csv
+    startUnixMs: 1760000000000
+  uePosition: { x: 0.0, y: 0.0, z: 6377900.0 }
+  carrierHz: 2.0e9
+  ta:
+    mode: precompensate
+    refreshIntervalMs: 1000
+  channel:
+    shadow_sigma_db: 4.0
+    shadow_coherence_ms: 1000
+  # Lightweight NTN signaling state machines (RACH/RRC/NAS).
+  # When enabled, emits OAI-style signaling lines (PRACH, RAR failures,
+  # RRCSetup, securityModeCommand, SIB19, NAS Registration, ...) into the
+  # UE log. Output aligns with exp/results/regen-1pair/ue-1.log line shapes.
+  signaling:
+    enabled: true
+    preamble_trans_max: 6
+    # NTN-extended RAR/Msg3/contention windows: terrestrial defaults of
+    # 10/16/64 ms cannot cover the LEO 2*prop_delay (~40 ms RTT). Per
+    # 3GPP TS 38.331 §6.3.2 (CellGroupConfig NTN extensions) we widen them.
+    ra_response_window_ms: 160
+    msg3_window_ms: 80
+    cr_window_ms: 160
+    rar_rx_threshold_dbm: -115.0
+    power_ramping_step_db: 2.0
+    t300_ms: 4000
+    t310_ms: 2000
+    n310: 6
+    n311: 2
+    qout_threshold_dbm: -110.0
+    qin_threshold_dbm: -100.0
+    sib19_period_ms: 2500
+    t430_ms: 5000
+    reconfig_period_ms: 30000
+    t3510_ms: 15000
+    t3516_ms: 15000
+    auth_request_delay_ms: 200
+    pdu_session_delay_ms: 500
+    timer_scale_per_prop_ms: 2.0
+    # PHY layer (Step 1)
+    bw_hz: 20.0e6
+    nf_db: 7.0
+    tx_power_dbm: 23.0
+    csi_period_ms: 200
+    qout_rsrp_dbm: -115.0
+    qin_rsrp_dbm: -110.0
+    # Link-adaptation is not implemented in MVP; pick a low MCS so BLER stays
+    # in the 1-30% regime at the typical NTN-LEO operating SNR (~−2..+5 dB).
+    default_mcs: 2
+    # MAC PRACH (Step 2)
+    rar_snr_threshold_db: -3.0
+    sigma_ta_ns: 200
+    # HARQ (Step 3)
+    harq_processes: 8
+    harq_rtt_ms: 8
+    max_retx: 4
+    # TA closed loop (Step 4): 100 ms cadence + UE-estimate noise model.
+    ta_ce_period_ms: 100
+    sigma_ta_estimate_us: 2.0
+    # Conditional Handover (Step 5)
+    cho_hys_db: 2.0
+    cho_off_db: 3.0
+    cho_ttt_ms: 640
+    rlc_log_period_ms: 2000

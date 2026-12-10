@@ -1,0 +1,11 @@
+# Platform configuration, topology and orbital-trace tools (Python >= 3.10).
+PyYAML>=6,<7
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+skyfield>=1.49,<2
+sgp4>=2.24,<3
+jplephem>=2.22,<3
+cartopy>=0.23,<1
+# Orbit maps may fetch Natural Earth resources on first use. Configure a
+# writable local Cartopy cache or preseed its data directory for offline use;
+# see docs/installation.md. Native OAI/LiteSys dependencies are separate.
