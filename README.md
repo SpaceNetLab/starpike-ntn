@@ -13,10 +13,10 @@
         <img width="300" src="./docs/assets/starpike.png" alt="Starpike DTC Emulation" />
       </td>
       <td valign="top">
-        <p><strong>Large-scale Emulation Platform for Emerging Direct-to-cell Satellite Networks</strong></p>
+        <p><strong>Large-scale Emulation for Emerging Direct-to-cell Satellite Networks</strong></p>
         <p>
             <b>STARPIKE</b> provides a software-defined experimental platform for large-scale <a href="https://starlink.com/st/business/mobile">direct-to-cell satellite network</a> emulation, enabling systematic studies of <a href="https://www.3gpp.org/technologies/deep-dive/ntn-overview">Non-Terrestrial Networks (3GPP NTN)</a> at scale.
-            <b>STARPIKE</b> advances SOTAs through a tightly integrated engineering stack
+            It advances SOTAs through a tightly integrated engineering stack
             that combines trace-based OpenAirInterface and UERANSIM subsystems.
         </p>
       </td>
