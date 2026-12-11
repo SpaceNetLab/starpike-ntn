@@ -13,7 +13,8 @@
         <img width="300" src="./docs/assets/starpike.png" alt="Starpike DTC Emulation" />
       </td>
       <td valign="top">
-        <p><strong>Large-scale Emulation for Emerging Direct-to-cell Satellite Networks</strong></p>
+        <h3>Empowering Large-scale Emulation for Emerging Direct-to-cell Satellite Networks</h3>
+        <br>
         <p>
             <b>STARPIKE</b> provides a software-defined experimental platform for large-scale <a href="https://starlink.com/st/business/mobile">direct-to-cell satellite network</a> emulation, enabling systematic studies of <a href="https://www.3gpp.org/technologies/deep-dive/ntn-overview">Non-Terrestrial Networks (3GPP NTN)</a> at scale.
             It advances SOTAs through a tightly integrated engineering stack
@@ -24,8 +25,6 @@
 </table>
 
 ## Quick start
-
-Use Linux, Python 3.10+, Docker, and Docker Compose.
 
 ```bash
 git clone https://github.com/SpaceNetLab/starpike-ntn.git
